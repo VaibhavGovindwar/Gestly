@@ -20,15 +20,23 @@ class Lifecycle:
         self.state=State.WATCHING if settings.enabled else State.IDLE
         self._slideshow=False; self._manual_off_for_show=False
         self._manual_started=None; self.last_gesture=Gesture.NONE; self.last_action=Action.NONE
+        self._false_since=None
     @property
     def camera_should_run(self): return self.state in (State.ACTIVE,State.PAUSED,State.MANUAL_TEST)
     @property
     def commands_allowed(self): return self.state is State.ACTIVE and self._slideshow
     def poll_slideshow(self, now:float):
         active=bool(self.adapter.is_slideshow_active())
-        if active and not self._slideshow: self._on_show_start(now)
-        elif not active and self._slideshow: self._on_show_end(now)
-        self._slideshow=active
+        # Debounce: COM polling can flicker False for a poll or two while
+        # PowerPoint is busy; only end the session after 2s of False.
+        if active:
+            self._false_since=None
+            if not self._slideshow: self._on_show_start(now)
+            self._slideshow=True
+        elif self._slideshow:
+            if self._false_since is None: self._false_since=now
+            elif now-self._false_since>=2.0:
+                self._on_show_end(now); self._slideshow=False; self._false_since=None
         if (self.state is State.MANUAL_TEST and self._manual_started is not None
                 and now-self._manual_started >= self.s.manual_idle_timeout_seconds):
             self.state=State.WATCHING if self.s.enabled else State.IDLE
