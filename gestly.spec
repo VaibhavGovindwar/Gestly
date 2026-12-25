@@ -17,7 +17,7 @@ else:
 a = Analysis(
     ["app/main.py"], pathex=["."], binaries=binaries, datas=datas,
     hiddenimports=hiddenimports,
-    hookspath=[], runtime_hooks=[], excludes=["tkinter","matplotlib","tensorflow","sounddevice"], noarchive=False)
+    hookspath=[], runtime_hooks=[], excludes=["tkinter","tensorflow","sounddevice"], noarchive=False)
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="Gestly",
           debug=False, strip=False, upx=False, console=False,

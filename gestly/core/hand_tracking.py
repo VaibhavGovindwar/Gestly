@@ -37,7 +37,7 @@ class MediaPipeHandTracker(HandTracker):
             from mediapipe.tasks import python as mp_python
             from mediapipe.tasks.python import vision
         except ImportError as e:
-            raise RuntimeError("mediapipe is not installed: pip install mediapipe") from e
+            raise RuntimeError(f"mediapipe failed to load: {e}") from e
         options=vision.HandLandmarkerOptions(
             base_options=mp_python.BaseOptions(model_asset_path=str(self.model_path)),
             running_mode=vision.RunningMode.VIDEO, num_hands=self.num_hands,
