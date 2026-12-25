@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -32,3 +34,15 @@ jobs:
         with:
           name: Gestly-Setup-1.0.0
           path: dist/Gestly-Setup-1.0.0.exe
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Gestly v1.0.0 — Windows
+          body: |
+            Present with two fingers. Touchless PowerPoint control for Windows, processed locally. No account, no cloud video, no recording.
+
+            Gestures: two fingers = next slide, one finger = previous, open palm = pause/resume, fist hold = exit slideshow.
+
+            Install: download Gestly-Setup-1.0.0.exe below and run it. Windows SmartScreen may warn (unsigned build): More info > Run anyway. macOS support coming in v2.0 after Mac testing.
+          files: dist/Gestly-Setup-1.0.0.exe
