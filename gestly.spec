@@ -6,7 +6,7 @@ datas = [("assets", "assets"), ("config", "config")]
 binaries = []
 hiddenimports = ["win32com.client", "pythoncom", "pynput.keyboard._win32"]
 # MediaPipe is imported lazily, so collect it fully or the exe lacks it.
-for _pkg in ("mediapipe", "matplotlib"):
+for _pkg in ("mediapipe",):
     _d, _b, _h = collect_all(_pkg)
     datas += _d; binaries += _b; hiddenimports += _h
 if os.path.exists("models/hand_landmarker.task"):
@@ -14,9 +14,9 @@ if os.path.exists("models/hand_landmarker.task"):
 else:
     print("WARNING: models/hand_landmarker.task missing - installer will lack the hand model")
 a = Analysis(
-    ["app/main.py"], pathex=["."], binaries=binaries, datas=datas,
+    ["app/main.py"], pathex=["stubs", "."], binaries=binaries, datas=datas,
     hiddenimports=hiddenimports,
-    hookspath=[], runtime_hooks=[], excludes=["tkinter","tensorflow","sounddevice"], noarchive=False)
+    hookspath=[], runtime_hooks=[], excludes=["tkinter","tensorflow","sounddevice","PIL"], noarchive=False)
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="Gestly",
           debug=False, strip=False, upx=False, console=False,
