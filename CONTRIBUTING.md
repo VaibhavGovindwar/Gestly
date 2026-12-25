@@ -1,0 +1,1 @@
+# Contributing\nRun the tests (`python -m pytest -q`), keep core logic OS-free, keep Windows/macOS code in adapters, and never claim a platform works without testing on it. Document unverified behaviour honestly.\n

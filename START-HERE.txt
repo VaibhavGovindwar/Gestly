@@ -1,0 +1,24 @@
+Gestly v1.0.0 — production package
+==================================
+Your Gestly icon is embedded everywhere: app window, tray/menu bar,
+Windows Gestly.exe + Gestly-Setup-1.0.0.exe + desktop/Start shortcuts,
+macOS Gestly.app + Dock + .dmg.
+
+WINDOWS TEST
+1. Unzip, copy hand_landmarker.task into models\
+2. VS Code: Terminal > Run Task > "Gestly: 1 Setup"
+3. Terminal > Run Task > "Gestly: 6 Build Windows .exe installer"
+   -> dist\Gestly-Setup-1.0.0.exe  (icon visible in Downloads/Explorer)
+4. Install it, launch from desktop shortcut (your icon), run slideshow,
+   check transparent notch + gestures.
+
+MAC TEST
+1. Unzip, copy hand_landmarker.task into models/
+2. Terminal: bash setup-mac.sh
+3. Terminal: bash build-mac.sh
+   -> dist/Gestly-1.0.0.dmg  (Gestly.app with your icon in Dock)
+4. Open .dmg, drag to Applications, right-click > Open first time.
+5. Allow Camera + Automation (PowerPoint) permissions, run slideshow,
+   check notch + gestures. Checklist: docs/macos-testing.md
+
+Report pass/fail per OS + any error screenshot.

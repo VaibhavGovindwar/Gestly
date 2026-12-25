@@ -1,0 +1,132 @@
+{
+  "tasks": [
+    {
+      "args": [
+        "${workspaceFolder}/setup-mac.sh"
+      ],
+      "command": "bash",
+      "label": "Gestly: 1 Setup (venv + dependencies)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell",
+      "windows": {
+        "args": [
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/setup-windows.ps1"
+        ],
+        "command": "powershell"
+      }
+    },
+    {
+      "args": [
+        "${workspaceFolder}/scripts/doctor.py"
+      ],
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "label": "Gestly: 2 Doctor check",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      }
+    },
+    {
+      "args": [
+        "-m",
+        "gestly.app.main",
+        "--demo"
+      ],
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "label": "Gestly: 3 Run demo (no camera/PowerPoint)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      }
+    },
+    {
+      "args": [
+        "-m",
+        "gestly.app.main"
+      ],
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "label": "Gestly: 4 Run real app",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      }
+    },
+    {
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "label": "Gestly: 5 Run tests",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      }
+    },
+    {
+      "label": "Gestly: 6 Build Windows .exe installer",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/build-windows.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "version": "2.0.0"
+}
