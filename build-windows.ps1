@@ -13,7 +13,7 @@ Write-Host "Building Gestly.exe (a few minutes)..."
 & $py -m PyInstaller gestly.spec --noconfirm
 if (-not (Test-Path "dist\Gestly\Gestly.exe")) { Write-Host "Build failed - see output above." -ForegroundColor Red; exit 1 }
 Write-Host "Built dist\Gestly\Gestly.exe" -ForegroundColor Green
-$iscc = @("$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe","$env:ProgramFiles\Inno Setup 6\ISCC.exe",
+$iscc = @("$env:ProgramFiles\Inno Setup 7\ISCC.exe","$env:ProgramFiles(x86)\Inno Setup 7\ISCC.exe","$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe","$env:ProgramFiles\Inno Setup 6\ISCC.exe",
           "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if ($iscc) {
     Write-Host "Building installer with Inno Setup..."
