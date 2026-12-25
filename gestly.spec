@@ -6,10 +6,9 @@ datas = [("assets", "assets"), ("config", "config")]
 binaries = []
 hiddenimports = ["win32com.client", "pythoncom", "pynput.keyboard._win32"]
 # MediaPipe is imported lazily, so collect it fully or the exe lacks it.
-mp_datas, mp_binaries, mp_hidden = collect_all("mediapipe")
-datas += mp_datas
-binaries += mp_binaries
-hiddenimports += mp_hidden
+for _pkg in ("mediapipe", "matplotlib"):
+    _d, _b, _h = collect_all(_pkg)
+    datas += _d; binaries += _b; hiddenimports += _h
 if os.path.exists("models/hand_landmarker.task"):
     datas.append(("models/hand_landmarker.task", "models"))
 else:
