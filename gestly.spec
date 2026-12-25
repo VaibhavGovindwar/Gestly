@@ -10,7 +10,7 @@ a = Analysis(
     ["app/main.py"], pathex=["."], binaries=[], datas=datas,
     hiddenimports=["win32com.client", "pythoncom", "pynput.keyboard._win32",
                    "mediapipe.tasks.python.vision"],
-    hookspath=[], runtime_hooks=[], excludes=["tkinter"], noarchive=False)
+    hookspath=[], runtime_hooks=[], excludes=["tkinter","matplotlib","tensorflow","PIL","sounddevice"], noarchive=False)
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="Gestly",
           debug=False, strip=False, upx=False, console=False,

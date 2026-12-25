@@ -8,7 +8,7 @@ if (-not (Test-Path $py)) { Write-Host "Run setup first (VS Code task 'Gestly: 1
 if (-not (Test-Path "models\hand_landmarker.task")) {
     Write-Host "models\hand_landmarker.task missing - copy it in first, or the installer will have no hand model." -ForegroundColor Red; exit 1 }
 Write-Host "Installing PyInstaller..."
-& $py -m pip install --upgrade pyinstaller
+& $py -m pip install "pyinstaller==6.11.1"  # pinned: newer PyInstaller crashes on Python 3.10
 Write-Host "Building Gestly.exe (a few minutes)..."
 & $py -m PyInstaller gestly.spec --noconfirm
 if (-not (Test-Path "dist\Gestly\Gestly.exe")) { Write-Host "Build failed - see output above." -ForegroundColor Red; exit 1 }
