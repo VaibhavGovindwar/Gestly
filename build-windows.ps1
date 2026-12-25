@@ -1,5 +1,5 @@
 # Gestly Windows build: creates dist\Gestly\Gestly.exe and, if Inno Setup
-# is installed, dist\Gestly-Setup-1.1.0.exe. Run from the Gestly folder:
+# is installed, dist\Gestly-Setup-1.2.0.exe. Run from the Gestly folder:
 #   powershell -ExecutionPolicy Bypass -File build-windows.ps1
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -18,11 +18,11 @@ $iscc = @("$env:ProgramFiles\Inno Setup 7\ISCC.exe","$env:ProgramFiles(x86)\Inno
 if ($iscc) {
     Write-Host "Building installer with Inno Setup..."
     & $iscc "installers\windows\gestly.iss"
-    Write-Host "Installer: dist\Gestly-Setup-1.1.0.exe" -ForegroundColor Green
+    Write-Host "Installer: dist\Gestly-Setup-1.2.0.exe" -ForegroundColor Green
 } else {
     Write-Host "Inno Setup not found - portable build ready instead." -ForegroundColor Yellow
-    Write-Host "Install Inno Setup 6 (jrsoftware.org/isdl.php), re-run this script for Gestly-Setup-1.1.0.exe,"
+    Write-Host "Install Inno Setup 6 (jrsoftware.org/isdl.php), re-run this script for Gestly-Setup-1.2.0.exe,"
     Write-Host "or zip the dist\Gestly folder and share it - users run Gestly.exe directly."
-    Compress-Archive -Path "dist\Gestly" -DestinationPath "dist\Gestly-1.1.0-portable.zip" -Force
-    Write-Host "Portable zip: dist\Gestly-1.1.0-portable.zip" -ForegroundColor Green
+    Compress-Archive -Path "dist\Gestly" -DestinationPath "dist\Gestly-1.2.0-portable.zip" -Force
+    Write-Host "Portable zip: dist\Gestly-1.2.0-portable.zip" -ForegroundColor Green
 }
