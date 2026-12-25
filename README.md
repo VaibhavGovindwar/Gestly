@@ -61,12 +61,11 @@ and Mermaid diagrams: [docs/architecture.md](docs/architecture.md).
 - That's it for the installer. Python is only needed for the source option.
 
 ### Step 1 — Download the right file
-Go to this repo's **Releases** page (right side of the GitHub page) and
-download **only one** file for your computer:
+Download **only one** file for your computer (direct link below, or via this repo's **Releases** page):
 
 | Your computer | Download this file |
 |---|---|
-| Windows | `Gestly-Setup-1.2.0.exe` |
+| Windows | [`Gestly-Setup-1.2.0.exe`](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2/Gestly-Setup-1.2.0.exe) |
 | Mac | Coming in v2.0 (not yet available) |
 
 > Don't download the green **Code** button ZIP unless you want the source
