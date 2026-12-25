@@ -6,7 +6,7 @@
 Control Microsoft PowerPoint slides with hand gestures through your laptop
 webcam. No clicker, no walking back to the laptop, no cloud processing.
 
-> **Status: v1.0.0.** Verified on Windows hardware (camera, gestures,
+> **Status: v1.2 (Windows).** Verified on Windows hardware (camera, gestures,
 > PowerPoint COM, transparent notch). macOS support arrives in **v2.0** after Mac testing — see [PROJECT_STATUS.md](PROJECT_STATUS.md)
 > for exactly what is and isn't proven.
 
@@ -66,15 +66,15 @@ download **only one** file for your computer:
 
 | Your computer | Download this file |
 |---|---|
-| Windows | `Gestly-Setup-1.0.0.exe` |
-| Mac | `Gestly-1.0.0.dmg` |
+| Windows | `Gestly-Setup-1.2.0.exe` |
+| Mac | Coming in v2.0 (not yet available) |
 
 > Don't download the green **Code** button ZIP unless you want the source
 > code (Option C below). Beginners should use the `.exe` / `.dmg` above.
 
 ### Option A — Windows installation
 1. Open your **Downloads** folder and double-click
-   **`Gestly-Setup-1.0.0.exe`** (you'll see the Gestly icon on it).
+   **`Gestly-Setup-1.2.0.exe`** (you'll see the Gestly icon on it).
 2. If Windows shows **"Windows protected your PC"**, click
    **More info → Run anyway**. (This appears because the app is not yet
    code-signed; it does not mean the file is harmful.)
@@ -86,7 +86,7 @@ download **only one** file for your computer:
 
 ### Option B — Mac installation
 1. Open your **Downloads** folder and double-click
-   **`Gestly-1.0.0.dmg`**.
+   **the Gestly `.dmg`** (available from v2.0).
 2. A window opens — **drag the Gestly icon into the Applications folder**.
 3. Open **Applications**, **right-click Gestly → Open**, then click
    **Open** again. (Only needed the first time, because the app is not
