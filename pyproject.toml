@@ -1,0 +1,19 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="gestly"
+version="1.0.0"
+description="Touchless Presentation Controller"
+requires-python=">=3.10"
+license={text="MIT"}
+dependencies=["PySide6>=6.6","opencv-python>=4.8","mediapipe>=0.10","pynput>=1.7",
+ "pywin32>=306; sys_platform=='win32'"]
+[project.optional-dependencies]
+dev=["pytest>=8","pyinstaller>=6"]
+[project.scripts]
+gestly="gestly.app.main:main"
+[tool.setuptools.packages.find]
+include=["gestly*"]
+[tool.pytest.ini_options]
+testpaths=["tests"]
