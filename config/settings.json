@@ -1,0 +1,7 @@
+{
+  "activation_mode": "both",
+  "camera_index": 0,
+  "sensitivity": 1.0,
+  "cooldown_seconds": 1.0,
+  "fist_hold_seconds": 1.5
+}
