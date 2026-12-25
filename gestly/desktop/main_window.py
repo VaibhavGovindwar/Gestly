@@ -44,7 +44,7 @@ class MainWindow(QMainWindow):
         self.engine=GestureEngine(self.settings)
         self.tracker=tracker or (MockHandTracker() if demo else MediaPipeHandTracker(num_hands=2))
         self.camera=camera or CameraManager(index=self.settings.camera_index)
-        self._camera_on=False; self._last_obs=None
+        self._camera_on=False; self._last_obs=None; self._cam_error=''; self._cam_retry_after=0
         tabs=QTabWidget(); self.setCentralWidget(tabs)
         tabs.addTab(self._dashboard(),"Dashboard")
         tabs.addTab(self._calibration(),"Calibration")
@@ -133,13 +133,16 @@ class MainWindow(QMainWindow):
         self._sync_camera(); self._refresh()
     def _sync_camera(self):
         want=self.lifecycle.camera_should_run
-        if want and not self._camera_on:
+        if want and not self._camera_on and time.time()>=self._cam_retry_after:
             try:
                 self.tracker.initialize(); self.camera.open()
-                self._camera_on=True; self.frame_timer.start(33)
-            except (CameraError,RuntimeError,FileNotFoundError) as e:
-                self.lifecycle.emergency_stop()
-                QMessageBox.warning(self,"Gestly",str(e))
+                self._camera_on=True; self._cam_error=''; self.frame_timer.start(33)
+            except Exception as e:
+                # Keep the session state; show the reason on the Dashboard
+                # and retry in 5s instead of emergency-stopping silently.
+                self._cam_error=str(e); self._cam_retry_after=time.time()+5
+                try: self.camera.release(); self.tracker.release()
+                except Exception: pass
         elif not want and self._camera_on:
             self.frame_timer.stop(); self.camera.release(); self.tracker.release()
             self.engine.reset(); self._camera_on=False
@@ -195,7 +198,8 @@ class MainWindow(QMainWindow):
             self.preview.size(),Qt.KeepAspectRatio,Qt.SmoothTransformation))
     def _refresh(self):
         self.status_label.setText(f"Status: {self.lifecycle.state.name} · activation: {self.settings.activation_mode}")
-        self.camera_label.setText(f"Camera: {'on' if self._camera_on else 'off'}")
+        self.camera_label.setText(f"Camera: {'on' if self._camera_on else 'off'}"
+            + (f" — {self._cam_error}" if self._cam_error and not self._camera_on else ""))
         try: active=self.adapter.is_slideshow_active()
         except Exception: active=False
         self.show_label.setText(f"PowerPoint slideshow: {'active' if active else 'not active'}")
