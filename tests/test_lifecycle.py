@@ -11,7 +11,7 @@ class TestLifecycle(unittest.TestCase):
         self.lc.poll_slideshow(0); self.assertFalse(self.lc.camera_should_run)
         self.adapter.active=True; self.lc.poll_slideshow(1)
         self.assertEqual(self.lc.state,State.ACTIVE); self.assertTrue(self.lc.camera_should_run)
-        self.adapter.active=False; self.lc.poll_slideshow(2)
+        self.adapter.active=False; self.lc.poll_slideshow(2); self.lc.poll_slideshow(5)  # 2s debounce
         self.assertFalse(self.lc.camera_should_run)
     def test_manual_only_mode_ignores_slideshow(self):
         lc=Lifecycle(Settings(activation_mode="manual"),self.adapter)
@@ -21,8 +21,8 @@ class TestLifecycle(unittest.TestCase):
         self.adapter.active=True; self.lc.poll_slideshow(0)
         self.lc.toggle_manual(1); self.assertFalse(self.lc.camera_should_run)
         self.lc.poll_slideshow(2); self.assertFalse(self.lc.camera_should_run)
-        self.adapter.active=False; self.lc.poll_slideshow(3)
-        self.adapter.active=True; self.lc.poll_slideshow(4)
+        self.adapter.active=False; self.lc.poll_slideshow(3); self.lc.poll_slideshow(6)
+        self.adapter.active=True; self.lc.poll_slideshow(7)
         self.assertEqual(self.lc.state,State.ACTIVE)
     def test_manual_test_never_sends_commands_and_times_out(self):
         self.lc.toggle_manual(0)
