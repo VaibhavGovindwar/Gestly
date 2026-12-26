@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/gestly-wordmark.png" width="520" alt="Gestly"></p>
+<p align="center"><img src="assets/gestly-wordmark.png" width="520" height="400" alt="Gestly"></p>
 
 <p align="center"><b>Present with two fingers.</b> ✌️ next slide · ☝️ previous · ✋ pause · ✊ exit</p>
 <p align="center">Touchless PowerPoint controller for Windows & macOS · local-only camera processing · no account</p>
