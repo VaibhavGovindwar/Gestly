@@ -1,0 +1,42 @@
+name: Build macOS app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller==6.11.1
+      - name: Self-test source
+        run: python -m gestly.app.main --selftest
+      - name: Build Gestly.app
+        run: python -m PyInstaller gestly-mac.spec --noconfirm
+      - name: Self-test packaged app
+        run: ./dist/Gestly.app/Contents/MacOS/Gestly --selftest
+      - name: Build DMG
+        run: hdiutil create -volname Gestly -srcfolder dist/Gestly.app -ov -format UDZO dist/Gestly-1.0.0.dmg
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gestly-1.0.0-dmg
+          path: dist/Gestly-1.0.0.dmg
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mac-v1.0.0
+          name: Gestly Mac v1.0.0
+          body: |
+            Gestly for macOS (Apple Silicon) — present with two fingers. Touchless PowerPoint control, processed locally. No account, no cloud video, no recording.
+
+            Gestures: two fingers = next slide, one finger = previous, open palm = pause/resume, fist hold = exit slideshow.
+
+            Install: download Gestly-1.0.0.dmg, drag Gestly to Applications, right-click Gestly > Open (unsigned build, first launch only). Allow Camera permission, and Automation permission for PowerPoint when asked. Keep Gestly running while presenting.
+          files: dist/Gestly-1.0.0.dmg
