@@ -36,7 +36,7 @@ def main(argv=None):
     if sys.platform=="win32":
         try:
             import ctypes
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Vaibhav.Gestly.1.2.2")
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Vaibhav.Gestly.1.2.1")
         except Exception: pass
     app=QApplication(sys.argv[:1]); app.setApplicationName("Gestly")
     from PySide6.QtGui import QIcon
