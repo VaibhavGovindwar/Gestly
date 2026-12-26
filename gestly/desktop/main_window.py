@@ -35,8 +35,13 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("Gestly — Touchless Presentation Controller")
         import os
-        _icon=os.path.join(os.path.dirname(__file__),"..","..","assets","icon-256.png")
-        if os.path.exists(_icon): self.setWindowIcon(QIcon(_icon))
+        _cands=[os.path.join(getattr(sys,"_MEIPASS",""),"assets","icon-256.png"),
+                os.path.join(os.path.dirname(sys.executable),"_internal","assets","icon-256.png"),
+                os.path.join(os.path.dirname(__file__),"..","..","assets","icon-256.png"),
+                os.path.join(os.getcwd(),"assets","icon-256.png")]
+        for _icon in _cands:
+            if _icon and os.path.exists(_icon):
+                self.setWindowIcon(QIcon(_icon)); break
         self.resize(820,560)
         self.settings=settings or Settings()
         self.adapter=adapter or make_adapter()
