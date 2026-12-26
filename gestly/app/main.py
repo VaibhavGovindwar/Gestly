@@ -9,9 +9,25 @@ def _chdir_to_resources():
 def main(argv=None):
     _chdir_to_resources()
     ap=argparse.ArgumentParser(prog="gestly")
+    ap.add_argument("--selftest",action="store_true",
+                    help="import native deps, load model, detect blank frame, exit")
     ap.add_argument("--demo",action="store_true",
                     help="mock PowerPoint + mock tracker (no camera/model needed)")
     args=ap.parse_args(argv)
+    if args.selftest:
+        try:
+            import mediapipe, matplotlib, cv2, numpy, PIL  # noqa
+            from ..core.hand_tracking import MediaPipeHandTracker
+            t=MediaPipeHandTracker(model_path="models/hand_landmarker.task")
+            t.initialize()
+            obs=t.detect(numpy.zeros((480,640,3),dtype=numpy.uint8),0.0)
+            t.release()
+            print(f"SELFTEST PASS mediapipe={mediapipe.__version__} "
+                  f"numpy={numpy.__version__} cv2={cv2.__version__} obs={len(obs)}")
+            return 0
+        except Exception as e:
+            print(f"SELFTEST FAIL: {type(e).__name__}: {e}")
+            return 1
     from PySide6.QtWidgets import QApplication
     from ..desktop.main_window import MainWindow
     from ..core.config import Settings
