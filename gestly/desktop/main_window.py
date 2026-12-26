@@ -3,7 +3,7 @@
 The window never activates itself when a gesture fires, so PowerPoint
 keeps focus. Camera frames are processed in-memory and never saved.
 """
-import sys, time
+import sys, threading, time
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QAction, QIcon, QImage, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDoubleSpinBox,
@@ -49,6 +49,7 @@ class MainWindow(QMainWindow):
         self.engine=GestureEngine(self.settings)
         self.tracker=tracker or (MockHandTracker() if demo else MediaPipeHandTracker(num_hands=2))
         self.camera=camera or CameraManager(index=self.settings.camera_index)
+        self._show_active=False; self._poll_busy=False
         self._camera_on=False; self._last_obs=None; self._cam_error=''; self._cam_retry_after=0
         tabs=QTabWidget(); self.setCentralWidget(tabs)
         tabs.addTab(self._dashboard(),"Dashboard")
@@ -133,7 +134,16 @@ class MainWindow(QMainWindow):
     def _emergency(self):
         self.lifecycle.emergency_stop(); self._sync_camera(); self._refresh()
     def _poll(self):
-        try: self.lifecycle.poll_slideshow(time.time())
+        # PowerPoint COM/AppleScript can block for seconds; never call it
+        # on the UI thread (that froze the window: "Not Responding").
+        if not self._poll_busy:
+            self._poll_busy=True
+            def _check():
+                try: self._show_active=bool(self.adapter.is_slideshow_active())
+                except Exception: self._show_active=False
+                self._poll_busy=False
+            threading.Thread(target=_check,daemon=True).start()
+        try: self.lifecycle.poll_slideshow(time.time(),active=self._show_active)
         except Exception: pass
         self._sync_camera(); self._refresh()
     def _sync_camera(self):
@@ -205,8 +215,7 @@ class MainWindow(QMainWindow):
         self.status_label.setText(f"Status: {self.lifecycle.state.name} · activation: {self.settings.activation_mode}")
         self.camera_label.setText(f"Camera: {'on' if self._camera_on else 'off'}"
             + (f" — {self._cam_error}" if self._cam_error and not self._camera_on else ""))
-        try: active=self.adapter.is_slideshow_active()
-        except Exception: active=False
+        active=self._show_active
         self.show_label.setText(f"PowerPoint slideshow: {'active' if active else 'not active'}")
         state=self.lifecycle.state.name
         notch_state={"ACTIVE":"active","PAUSED":"paused","MANUAL_TEST":"manual",
