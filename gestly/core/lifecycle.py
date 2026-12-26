@@ -25,8 +25,8 @@ class Lifecycle:
     def camera_should_run(self): return self.state in (State.ACTIVE,State.PAUSED,State.MANUAL_TEST)
     @property
     def commands_allowed(self): return self.state is State.ACTIVE and self._slideshow
-    def poll_slideshow(self, now:float):
-        active=bool(self.adapter.is_slideshow_active())
+    def poll_slideshow(self, now:float, active=None):
+        if active is None: active=bool(self.adapter.is_slideshow_active())
         # Debounce: COM polling can flicker False for a poll or two while
         # PowerPoint is busy; only end the session after 2s of False.
         if active:
