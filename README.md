@@ -61,7 +61,7 @@ and Mermaid diagrams: [docs/architecture.md](docs/architecture.md).
 - That's it for the installer. Python is only needed for the source option.
 
 ### Step 1 — Download the right file
-Download **only one** file for your computer (direct link below, or via this repo's **Releases** page):
+Download **only one** file for your computer (direct link below, or via this repo's [**Releases** page](https://github.com/VaibhavGovindwar/Gestly/releases/latest)):
 
 | Your computer | Download this file |
 |---|---|
@@ -73,7 +73,7 @@ Download **only one** file for your computer (direct link below, or via this rep
 
 ### Option A — Windows installation
 1. Open your **Downloads** folder and double-click
-   **`Gestly-Setup-1.2.0.exe`** (you'll see the Gestly icon on it).
+   [**`Gestly-Setup-1.2.0.exe`**](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2/Gestly-Setup-1.2.0.exe) (you'll see the Gestly icon on it).
 2. If Windows shows **"Windows protected your PC"**, click
    **More info → Run anyway**. (This appears because the app is not yet
    code-signed; it does not mean the file is harmful.)
@@ -111,11 +111,11 @@ Download **only one** file for your computer (direct link below, or via this rep
 1. Click the green **Code** button on GitHub → **Download ZIP**, then unzip
    it. You get a folder named `Gestly` — open that folder (if there is a
    second `Gestly` folder inside, open the inner one).
-2. Install Python 3.11 or 3.12 from python.org
+2. Install Python 3.11 or 3.12 from [python.org](https://www.python.org/downloads/)
    (on Windows, tick **"Add Python to PATH"**).
-3. Download `hand_landmarker.task` (see `models/README.md`) and put it in
+3. Download `hand_landmarker.task` (see [models/README.md](models/README.md)) and put it in
    the `models/` folder inside `Gestly`.
-4. Open the folder in VS Code → **Terminal → Run Task →
+4. Open the folder in [VS Code](https://code.visualstudio.com/) → **Terminal → Run Task →
    "Gestly: 1 Setup"** (creates the environment and downloads packages).
 5. Then **Terminal → Run Task → "Gestly: 4 Run real app"**.
    Or manually:
@@ -170,16 +170,15 @@ AppleScript, not just keystrokes), activates only during a slideshow and
 releases the camera afterwards, uses a deliberately small gesture set
 with anti-accident safeguards (cooldown, re-arm, fist-exit countdown),
 and processes video locally with no account. Windows reliability is verified on real hardware; macOS verification
-is in progress (docs/macos-testing.md).
+is in progress ([docs/macos-testing.md](docs/macos-testing.md)).
 
 ## Repository structure
-`gestly/core` (camera, tracker interface, gestures, lifecycle,
-config), `gestly/integrations` (PowerPoint adapters),
-`gestly/desktop` (PySide6 UI), `tests/`, `docs/`, `installers/`,
-`scripts/` (benchmark, no-network check).
+[gestly/core](gestly/core) (camera, tracker interface, gestures, lifecycle,
+config), [gestly/integrations](gestly/integrations) (PowerPoint adapters),
+[gestly/desktop](gestly/desktop) (PySide6 UI), [tests/](tests/), [docs/](docs/), [installers/](installers/), [scripts/](scripts/) (benchmark, no-network check).
 
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licence: MIT (see LICENSE);
+See [CONTRIBUTING.md](CONTRIBUTING.md). Licence: MIT (see [LICENSE](LICENSE));
 the MediaPipe model is Apache-2.0.
 
 ## Roadmap & known limitations
