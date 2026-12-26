@@ -1,17 +1,17 @@
-; Inno Setup script for Gestly 1.2.2 — compile after PyInstaller:
+; Inno Setup script for Gestly 1.2.1 — compile after PyInstaller:
 ;   pyinstaller gestly.spec --noconfirm   (creates dist\Gestly\Gestly.exe)
-;   ISCC.exe installers\windows\gestly.iss   (creates dist\Gestly-Setup-1.2.2.exe)
+;   ISCC.exe installers\windows\gestly.iss   (creates dist\Gestly-Setup-1.2.1.exe)
 [Setup]
 AppId={{8F3A2C41-6B7D-4E9A-A1C2-GESTLY400000}
 AppName=Gestly
-AppVersion=1.2.2
+AppVersion=1.2.1
 AppPublisher=Vaibhav
 AppComments=Touchless PowerPoint controller - present with two fingers
 DefaultDirName={autopf}\Gestly
 DefaultGroupName=Gestly
 DisableProgramGroupPage=yes
 OutputDir=..\..\dist
-OutputBaseFilename=Gestly-Setup-1.2.2
+OutputBaseFilename=Gestly-Setup-1.2.1
 SetupIconFile=..\..\assets\gestly.ico
 UninstallDisplayIcon={app}\Gestly.exe
 Compression=lzma2
