@@ -33,7 +33,16 @@ def main(argv=None):
     from ..core.config import Settings
     from ..platform_hotkey import HotkeyManager
     import time
+    if sys.platform=="win32":
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Vaibhav.Gestly.1.2.2")
+        except Exception: pass
     app=QApplication(sys.argv[:1]); app.setApplicationName("Gestly")
+    from PySide6.QtGui import QIcon
+    for _c in [os.path.join(getattr(sys,"_MEIPASS",""),"assets","icon-256.png"),
+               os.path.join(os.getcwd(),"assets","icon-256.png")]:
+        if _c and os.path.exists(_c): app.setWindowIcon(QIcon(_c)); break
     settings=Settings.load("config/settings.json")
     window=MainWindow(settings=settings,demo=args.demo); window.show()
     hotkey=HotkeyManager(settings,lambda:(window.lifecycle.toggle_manual(time.time()),
