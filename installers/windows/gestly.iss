@@ -27,7 +27,7 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 Source: "..\..\dist\Gestly\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Gestly"; Filename: "{app}\Gestly.exe"; IconFilename: "{app}\Gestly.exe"
+Name: "{autoprograms}\Gestly"; Filename: "{app}\Gestly.exe"; IconFilename: "{app}\_internal\assets\gestly.ico"
 Name: "{autodesktop}\Gestly"; Filename: "{app}\Gestly.exe"; IconFilename: "{app}\_internal\assets\gestly.ico"; Tasks: desktopicon
 
 [Run]
