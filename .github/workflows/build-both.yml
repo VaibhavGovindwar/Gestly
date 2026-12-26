@@ -33,9 +33,9 @@ jobs:
       - run: python -m gestly.app.main --selftest
       - run: python -m PyInstaller gestly-mac.spec --noconfirm
       - run: ./dist/Gestly.app/Contents/MacOS/Gestly --selftest
-      - run: hdiutil create -volname Gestly -srcfolder dist/Gestly.app -ov -format UDZO dist/Gestly-1.0.1.dmg
+      - run: hdiutil create -volname Gestly -srcfolder dist/Gestly.app -ov -format UDZO dist/Gestly-1.2.2.dmg
       - uses: actions/upload-artifact@v4
-        with: {name: mac-dmg, path: dist/Gestly-1.0.1.dmg}
+        with: {name: mac-dmg, path: dist/Gestly-1.2.2.dmg}
   release:
     needs: [windows, mac]
     runs-on: ubuntu-latest
@@ -45,16 +45,16 @@ jobs:
       - run: ls -la dist
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.2-mac-v1.0.1
-          name: Gestly — Windows v1.2.2 + Mac v1.0.1 (new icon)
+          tag_name: v1.2.2
+          name: Gestly v1.2.2 — Windows + Mac
           make_latest: true
           body: |
             Present with two fingers. Touchless PowerPoint control, processed locally. No account, no cloud video, no recording.
             New rounded-corner Gestly icon in both installers. No feature changes.
             Gestures: two fingers = next slide, one finger = previous, open palm = pause/resume, fist hold = exit slideshow.
             WINDOWS: Gestly-Setup-1.2.2.exe (SmartScreen: More info > Run anyway).
-            MAC (Apple Silicon): Gestly-1.0.1.dmg, drag to Applications, right-click > Open first launch. Allow Camera + Automation.
+            MAC (Apple Silicon): Gestly-1.2.2.dmg, drag to Applications, right-click > Open first launch. Allow Camera + Automation.
             Keep Gestly running while presenting.
           files: |
             dist/Gestly-Setup-1.2.2.exe
-            dist/Gestly-1.0.1.dmg
+            dist/Gestly-1.2.2.dmg
