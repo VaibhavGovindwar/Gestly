@@ -6,7 +6,7 @@
 Control Microsoft PowerPoint slides with hand gestures through your laptop
 webcam. No clicker, no walking back to the laptop, no cloud processing.
 
-> **Status: Windows v1.2 + Mac v1.0.0.** Verified on Windows hardware (camera, gestures,
+> **Status: Windows v1.2.1 + Mac v1.0.1.** Verified on Windows hardware (camera, gestures,
 > PowerPoint COM, transparent notch). Mac build is Apple Silicon, unsigned (right-click → Open first launch) — see [PROJECT_STATUS.md](PROJECT_STATUS.md)
 > for exactly what is and isn't proven.
 
@@ -65,15 +65,15 @@ Download **only one** file for your computer (direct link below, or via this rep
 
 | Your computer | Download this file |
 |---|---|
-| Windows | [`Gestly-Setup-1.2.0.exe`](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2-mac-v1.0.0/Gestly-Setup-1.2.0.exe) |
-| Mac (Apple Silicon) | [`Gestly-1.0.0.dmg`](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2-mac-v1.0.0/Gestly-1.0.0.dmg) |
+| Windows | [`Gestly-Setup-1.2.1.exe`](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2.1-mac-v1.0.1/Gestly-Setup-1.2.1.exe) |
+| Mac (Apple Silicon) | [`Gestly-1.0.1.dmg`](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2.1-mac-v1.0.1/Gestly-1.0.1.dmg) |
 
 > Don't download the green **Code** button ZIP unless you want the source
 > code (Option C below). Beginners should use the `.exe` / `.dmg` above.
 
 ### Option A — Windows installation
 1. Open your **Downloads** folder and double-click
-   [**`Gestly-Setup-1.2.0.exe`**](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2-mac-v1.0.0/Gestly-Setup-1.2.0.exe) (you'll see the Gestly icon on it).
+   [**`Gestly-Setup-1.2.1.exe`**](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2.1-mac-v1.0.1/Gestly-Setup-1.2.1.exe) (you'll see the Gestly icon on it).
 2. If Windows shows **"Windows protected your PC"**, click
    **More info → Run anyway**. (This appears because the app is not yet
    code-signed; it does not mean the file is harmful.)
@@ -85,7 +85,7 @@ Download **only one** file for your computer (direct link below, or via this rep
 
 ### Option B — Mac installation
 1. Open your **Downloads** folder and double-click
-   [**`Gestly-1.0.0.dmg`**](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2-mac-v1.0.0/Gestly-1.0.0.dmg).
+   [**`Gestly-1.0.1.dmg`**](https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2.1-mac-v1.0.1/Gestly-1.0.1.dmg).
 2. A window opens — **drag the Gestly icon into the Applications folder**.
 3. Open **Applications**, **right-click Gestly → Open**, then click
    **Open** again. (Only needed the first time, because the app is not
