@@ -1,0 +1,32 @@
+name: Combined Windows+Mac release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Windows and Mac installers
+        run: |
+          curl -L -o Gestly-Setup-1.2.0.exe https://github.com/VaibhavGovindwar/Gestly/releases/download/v1.2/Gestly-Setup-1.2.0.exe
+          curl -L -o Gestly-1.0.0.dmg https://github.com/VaibhavGovindwar/Gestly/releases/download/mac-v1.0.0/Gestly-1.0.0.dmg
+          ls -la
+      - name: Publish combined release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2-mac-v1.0.0
+          name: Gestly — Windows v1.2 + Mac v1.0.0
+          make_latest: true
+          body: |
+            Present with two fingers. Touchless PowerPoint control, processed locally. No account, no cloud video, no recording.
+
+            Gestures: two fingers = next slide, one finger = previous, open palm = pause/resume, fist hold = exit slideshow.
+
+            WINDOWS: download Gestly-Setup-1.2.0.exe and run it. SmartScreen may warn (unsigned): More info > Run anyway.
+            MAC (Apple Silicon): download Gestly-1.0.0.dmg, drag Gestly to Applications, right-click Gestly > Open (first launch). Allow Camera + Automation (PowerPoint) permission.
+
+            Keep Gestly running while presenting.
+          files: |
+            Gestly-Setup-1.2.0.exe
+            Gestly-1.0.0.dmg
